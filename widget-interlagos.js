@@ -1170,6 +1170,12 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
                 // Ateliê: provador colado no Comprar, 6px de respiro (pedido do Lucas 16/11) — compensa a margem do tema
                 const mb = parseFloat(cs.marginBottom) || 0;
                 imp('margin', (6 - mb) + 'px 0 14px');
+                // Interlagos (15/12/2026): o tema Ipanema tem espaço próprio entre os itens; mede a distância real e deixa 6px
+                if (btn.isConnected && buy.offsetParent) {
+                    imp('transition', 'none');
+                    const sobra = btn.getBoundingClientRect().top - buy.getBoundingClientRect().bottom - 6;
+                    if (Math.abs(sobra) > 0.5 && Math.abs(sobra) < 60) imp('margin', (6 - mb - sobra) + 'px 0 14px');
+                }
                 imp('opacity', '1');
                 btn.querySelectorAll('svg, i, img').forEach(el => { el.style.color = 'inherit'; el.style.fill = 'currentColor'; });
             } catch (e) {}
